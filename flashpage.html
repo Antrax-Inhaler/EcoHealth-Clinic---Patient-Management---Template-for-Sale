@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoHealth Clinic Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary-color: rgba(16, 132, 126, 0.8);
+      --text-color: #2d3748;
+      --bg-color: #f5f7fa;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow-color: rgba(0, 0, 0, 0.15);
+      --blur: blur(12px);
+      --transition: all 0.4s ease;
+    }
+
+    [data-theme="dark"] {
+      --text-color: #fff;
+      --bg-color: linear-gradient(120deg, #0c3b47, #134e5e, #1a6a7e);
+      --card-bg: rgba(255, 255, 255, 0.1);
+      --shadow-color: rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: var(--transition);
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-attachment: fixed;
+    }
+
+    .splash-container {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%; /* Perfect circle */
+      background: var(--card-bg);
+      backdrop-filter: var(--blur);
+      box-shadow: 
+        0 10px 15px -5px var(--shadow-color),     /* Base shadow */
+        0 20px 30px -10px var(--shadow-color),    /* Depth */
+        15px 25px 40px -10px rgba(0, 0, 0, 0.2);  /* Stronger right-side float */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transform: translateY(0);
+      /* Subtle float animation */
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .logo {
+      font-size: 50px;
+      width: 90px;
+      height: 90px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(16, 132, 126, 0.4);
+      z-index: 2;
+    }
+
+    .logo i {
+      font-size: 32px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: var(--primary-color);
+      font-weight: 500;
+      z-index: 2;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: var(--blur);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-color);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-toggle i {
+      font-size: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .splash-container {
+        width: 280px;
+        height: 280px;
+        box-shadow: 
+          0 8px 12px -4px var(--shadow-color),
+          0 16px 24px -8px var(--shadow-color),
+          12px 20px 32px -8px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .tagline {
+        font-size: 14px;
+      }
+
+      .theme-toggle {
+        top: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-moon"></i>
+  </div>
+
+  <!-- Circular Floating Splash Container -->
+  <div class="splash-container">
+    <div class="logo">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <h1>EcoHealth Admin</h1>
+    <p class="tagline">Modern · Responsive · Clean</p>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    const icon = toggle.querySelector("i");
+    const html = document.documentElement;
+
+    const savedTheme = localStorage.getItem("theme") || 
+                      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    
+    html.setAttribute("data-theme", savedTheme);
+    updateIcon(savedTheme);
+
+    toggle.addEventListener("click", () => {
+      const current = html.getAttribute("data-theme");
+      const newTheme = current === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      updateIcon(newTheme);
+    });
+
+    function updateIcon(theme) {
+      icon.classList.remove("fa-moon", "fa-sun");
+      icon.classList.add(theme === "dark" ? "fa-sun" : "fa-moon");
+    }
+  </script>
+</body>
+</html>

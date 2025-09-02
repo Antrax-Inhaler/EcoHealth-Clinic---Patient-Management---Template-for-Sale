@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHealth Clinic Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: rgba(16, 132, 126, 0.8);
+            --secondary-color: rgba(32, 178, 170, 0.6);
+            --accent-color: rgba(240, 255, 255, 0.7);
+            --dark-color: rgba(23, 35, 43, 0.8);
+            --light-color: rgba(255, 255, 255, 0.65);
+            --success-color: rgba(72, 187, 120, 0.7);
+            --warning-color: rgba(237, 173, 71, 0.7);
+            --danger-color: rgba(229, 112, 112, 0.7);
+            --border-radius: 16px;
+            --blur-intensity: blur(12px);
+            --transition: all 0.3s ease;
+            
+            /* Light mode variables */
+            --bg-color: #f5f7fa;
+            --text-color: #2d3748;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --sidebar-bg: rgba(255, 255, 255, 0.8);
+            --header-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --search-bg: rgba(0, 0, 0, 0.05);
+            --search-text: #4a5568;
+            --search-placeholder: rgba(75, 85, 99, 0.7);
+            --stat-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: linear-gradient(120deg, #0c3b47, #134e5e, #1a6a7e);
+            --text-color: #fff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --sidebar-bg: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --search-bg: rgba(255, 255, 255, 0.1);
+            --search-text: #fff;
+            --search-placeholder: rgba(255, 255, 255, 0.7);
+            --stat-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: var(--transition);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: 70px 1fr;
+            grid-template-areas:
+                "sidebar header"
+                "sidebar main";
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+            min-height: 95vh;
+        }
+
+        /* Header Styles */
+        .header {
+            grid-area: header;
+            background: var(--header-bg);
+            backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--search-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            width: 40%;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: var(--search-text);
+            padding: 8px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: var(--search-placeholder);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: var(--search-bg);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--border-color);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            grid-area: sidebar;
+            background: var(--sidebar-bg);
+            backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-color);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(16, 132, 126, 0.2);
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main {
+            grid-area: main;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto 1fr 1fr;
+            gap: 20px;
+            grid-template-areas:
+                "welcome welcome welcome"
+                "patients appointments stats"
+                "services charts charts";
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .main::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .main::-webkit-scrollbar-thumb {
+            background: rgba(16, 132, 126, 0.5);
+            border-radius: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: var(--blur-intensity);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+        }
+
+        .welcome {
+            grid-area: welcome;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .welcome-text p {
+            color: var(--search-placeholder);
+            max-width: 600px;
+        }
+
+        .date-display {
+            background: var(--stat-bg);
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+        }
+
+        .patients {
+            grid-area: patients;
+        }
+
+        .appointments {
+            grid-area: appointments;
+        }
+
+        .stats {
+            grid-area: stats;
+        }
+
+        .services {
+            grid-area: services;
+        }
+
+        .charts {
+            grid-area: charts;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title h3 {
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        .card-title a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: var(--stat-bg);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            font-size: 28px;
+            margin: 10px 0;
+            color: var(--primary-color);
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            color: var(--search-placeholder);
+        }
+
+        .appointment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .appointment-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .appointment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .appointment-details {
+            flex: 1;
+        }
+
+        .appointment-details h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .appointment-details p {
+            font-size: 12px;
+            color: var(--search-placeholder);
+        }
+
+        .appointment-time {
+            background: var(--stat-bg);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .patient-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .patient-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .patient-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .patient-details {
+            flex: 1;
+        }
+
+        .patient-details h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .patient-details p {
+            font-size: 12px;
+            color: var(--search-placeholder);
+        }
+
+        .patient-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: var(--success-color);
+            color: white;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .service-details h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .service-details p {
+            font-size: 12px;
+            color: var(--search-placeholder);
+        }
+
+        .service-price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .chart-container {
+            flex: 1;
+            min-height: 200px;
+            position: relative;
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 200px 1fr;
+            }
+            
+            .main {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "welcome welcome"
+                    "patients appointments"
+                    "stats stats"
+                    "services charts";
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                grid-template-rows: 70px auto 1fr;
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main";
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: absolute;
+                z-index: 100;
+                left: -100%;
+                height: calc(100vh - 100px);
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "welcome"
+                    "patients"
+                    "appointments"
+                    "stats"
+                    "services"
+                    "charts";
+            }
+            
+            .search-container {
+                width: 60%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 15px;
+            }
+            
+            .search-container {
+                width: 50%;
+            }
+            
+            .user-info div:first-child {
+                font-size: 14px;
+            }
+            
+            .user-info div:last-child {
+                font-size: 10px;
+            }
+            
+            .welcome {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .date-display {
+                align-self: flex-end;
+            }
+            
+            .stat-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .dashboard {
+                gap: 15px;
+            }
+            
+            .header {
+                flex-wrap: wrap;
+                padding: 15px;
+                height: 166px;
+                display: block;
+            }
+            
+            .search-container {
+                width: 100%;
+                order: 2;
+                margin-top: 15px;
+            }
+            
+            .header-actions {
+                order: 1;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .user-actions {
+                gap: 10px;
+                justify-content: flex-end;
+            }
+            
+            .user-profile .user-info {
+                display: none;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .patient-item, .appointment-item, .service-item {
+                flex-wrap: wrap;
+            }
+            
+            .patient-status, .appointment-time {
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+            .main{
+                    margin-top: 72px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search patients, appointments, reports...">
+            </div>
+            <div class="user-actions">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="notification-badge">
+                    <i class="fas fa-envelope"></i>
+                    <span class="badge">5</span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <div>Dr. John Doe</div>
+                        <div>Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Section -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">EcoHealth Clinic</div>
+            </div>
+            
+            <div class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-user-injured"></i>
+                <span>Patients</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-stethoscope"></i>
+                <span>Services</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-pills"></i>
+                <span>Pharmacy</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-flask"></i>
+                <span>Lab Results</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-file-medical"></i>
+                <span>Reports</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+            
+            <div style="flex-grow: 1;"></div>
+            
+            <div class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="main">
+            <!-- Welcome Card -->
+            <div class="card welcome">
+                <div class="welcome-text">
+                    <h2>Welcome back, Dr. Doe</h2>
+                    <p>Here's what's happening with your clinic today. You have 12 appointments scheduled for today and 3 pending lab results.</p>
+                </div>
+                <div class="date-display">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="current-date">Monday, June 12, 2023</span>
+                </div>
+            </div>
+
+            <!-- Patients Card -->
+            <div class="card patients">
+                <div class="card-title">
+                    <h3>Recent Patients</h3>
+                    <a href="#">View All</a>
+                </div>
+                <div class="patient-list">
+                    <div class="patient-item">
+                        <div class="patient-avatar">EM</div>
+                        <div class="patient-details">
+                            <h4>Emma Miller</h4>
+                            <p>Allergy Testing</p>
+                        </div>
+                        <div class="patient-status">Completed</div>
+                    </div>
+                    <div class="patient-item">
+                        <div class="patient-avatar">RM</div>
+                        <div class="patient-details">
+                            <h4>Robert Miles</h4>
+                            <p>Toxicology Screening</p>
+                        </div>
+                        <div class="patient-status">In Progress</div>
+                    </div>
+                    <div class="patient-item">
+                        <div class="patient-avatar">SJ</div>
+                        <div class="patient-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>Environmental Allergy</p>
+                        </div>
+                        <div class="patient-status">Scheduled</div>
+                    </div>
+                    <div class="patient-item">
+                        <div class="patient-avatar">DW</div>
+                        <div class="patient-details">
+                            <h4>David Wilson</h4>
+                            <p>Asthma Consultation</p>
+                        </div>
+                        <div class="patient-status">Completed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Card -->
+            <div class="card appointments">
+                <div class="card-title">
+                    <h3>Today's Appointments</h3>
+                    <a href="#">View Calendar</a>
+                </div>
+                <div class="appointment-list">
+                    <div class="appointment-item">
+                        <div class="appointment-avatar">AJ</div>
+                        <div class="appointment-details">
+                            <h4>Andrew James</h4>
+                            <p>Initial Consultation</p>
+                        </div>
+                        <div class="appointment-time">9:30 AM</div>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-avatar">LP</div>
+                        <div class="appointment-details">
+                            <h4>Linda Peterson</h4>
+                            <p>Follow-up Visit</p>
+                        </div>
+                        <div class="appointment-time">11:15 AM</div>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-avatar">MG</div>
+                        <div class="appointment-details">
+                            <h4>Michael Gonzalez</h4>
+                            <p>Allergy Testing</p>
+                        </div>
+                        <div class="appointment-time">1:45 PM</div>
+                    </div>
+                    <div class="appointment-item">
+                        <div class="appointment-avatar">SC</div>
+                        <div class="appointment-details">
+                            <h4>Samantha Clark</h4>
+                            <p>Lab Results Review</p>
+                        </div>
+                        <div class="appointment-time">3:30 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="card stats">
+                <div class="card-title">
+                    <h3>Clinic Statistics</h3>
+                    <a href="#">View Reports</a>
+                </div>
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-user-injured"></i>
+                        <h4>128</h4>
+                        <p>Total Patients</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h4>24</h4>
+                        <p>Weekly Appointments</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-flask"></i>
+                        <h4>18</h4>
+                        <p>Pending Tests</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-prescription"></i>
+                        <h4>42</h4>
+                        <p>Prescriptions This Month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Card -->
+            <div class="card services">
+                <div class="card-title">
+                    <h3>Popular Services</h3>
+                    <a href="#">Manage Services</a>
+                </div>
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-allergies"></i>
+                            </div>
+                            <div class="service-details">
+                                <h4>Allergy Testing</h4>
+                                <p>Environmental allergens</p>
+                            </div>
+                        </div>
+                        <div class="service-price">$245</div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-lungs"></i>
+                            </div>
+                            <div class="service-details">
+                                <h4>Asthma Care</h4>
+                                <p>Treatment & management</p>
+                            </div>
+                        </div>
+                        <div class="service-price">$180</div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <div class="service-details">
+                                <h4>Toxicology Screening</h4>
+                                <p>Chemical exposure tests</p>
+                            </div>
+                        </div>
+                        <div class="service-price">$320</div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-house-damage"></i>
+                            </div>
+                            <div class="service-details">
+                                <h4>Indoor Air Quality</h4>
+                                <p>Home environment assessment</p>
+                            </div>
+                        </div>
+                        <div class="service-price">$275</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Card -->
+            <div class="card charts">
+                <div class="card-title">
+                    <h3>Monthly Patient Visits</h3>
+                    <a href="#">See More Stats</a>
+                </div>
+                <div class="chart-container">
+                    <!-- This would be replaced with a real chart in production -->
+                    <div style="display: flex; align-items: flex-end; gap: 15px; height: 100%; padding: 20px;">
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--primary-color); height: 30%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">Jan</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--primary-color); height: 45%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">Feb</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--primary-color); height: 60%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">Mar</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--primary-color); height: 75%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">Apr</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--primary-color); height: 85%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">May</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;">
+                            <div style="width: 30px; background: var(--secondary-color); height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px;"></div>
+                            <div style="margin-top: 5px; font-size: 12px;">Jun</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Set current date
+        const dateElement = document.getElementById('current-date');
+        const today = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dateElement.textContent = today.toLocaleDateString('en-US', options);
+        
+        // Add interactivity to navigation items
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Close mobile sidebar after selection
+                if (window.innerWidth <= 992) {
+                    document.getElementById('sidebar').classList.remove('active');
+                }
+            });
+        });
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme') || 
+                           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        // Apply the saved theme
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+        
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+        
+        // Mobile menu functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+        
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (event) => {
+            if (window.innerWidth <= 992 && 
+                !sidebar.contains(event.target) && 
+                !menuToggle.contains(event.target) &&
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
