@@ -739,6 +739,187 @@
       opacity: 1;
       transform: none;
     }
+    /* Contact Section Styles */
+.contact-section {
+  position: relative;
+  padding: 90px 0;
+  background: var(--panel);
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+
+.contact-container {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-kicker {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .2px;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.contact-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.contact-subtitle {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-info {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.contact-methods {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.contact-details h3 {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+.contact-details p, .contact-details a {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: var(--brand);
+}
+
+.contact-social {
+  display: flex;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+.social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid rgba(0,0,0,.08);
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  transform: translateY(-2px);
+}
+
+.contact-form {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: var(--panel);
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.1);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
   </style>
 </head>
 <body>
@@ -980,6 +1161,79 @@
         </div>
       </div>
     </section>
+    <!-- CONTACT SECTION -->
+<section id="contact" class="contact-section" data-reveal>
+  <div class="contact-container">
+    <div class="contact-header">
+      <div class="contact-kicker">Get In Touch</div>
+      <h2 class="contact-title">We'd Love to Hear From You</h2>
+      <p class="contact-subtitle">Have questions about our products or need assistance? Reach out to our team—we're here to help you and your furry friend look fabulous!</p>
+    </div>
+    
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details">
+              <h3>Email Us</h3>
+              <a href="mailto:hello@pawtique.com">hello@pawtique.com</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details">
+              <h3>Call Us</h3>
+              <a href="tel:+11234567890">+1 (123) 456-7890</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details">
+              <h3>Visit Us</h3>
+              <p>123 Fashion Avenue<br>New York, NY 10001</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-social">
+          <a href="#" class="social-link">ƒ</a>
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">ī</a>
+          <a href="#" class="social-link">P</a>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" class="form-control" required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
 
   <footer>
@@ -1106,6 +1360,18 @@
         }
       })
     });
+    // Contact form handling
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Here you would normally handle form submission to your backend
+    // For now, we'll just show a confirmation message
+    alert('Thanks for your message! We\'ll get back to you soon.');
+    contactForm.reset();
+  });
+}
   </script>
 </body>
 </html>
